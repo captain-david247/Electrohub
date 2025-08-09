@@ -1,0 +1,85 @@
+:root {
+  --text: #222;
+  --accent: #800020;
+}
+body.dark {
+  --bg: #1a1a1a;
+  --text: #f0f0f0;
+}
+
+body {
+  background-image:url(top-view-desk-dark-concept-with-copy-space.jpg);
+  background-size: cover;
+  background-position: center;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  background: var(--accent);
+  color: #fff;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  background: #f2f2f2;
+}
+
+section {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.project {
+  background: #eaeaea;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.whatsapp-btn {
+  background: #25d366;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+  }
+}

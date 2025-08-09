@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - ElectroHub</title>
+  <link rel="icon" type="image/jpg" href="Favicon.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --blue: #0052cc;
+      --blue-hover: #003d99;
+      --text: #222222;
+      --light-blue: #e7f3ff;
+      --yellow: #ffc107;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    header {
+      background: var(--white);
+      padding: 12px 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      color: var(--blue);
+      margin: 0;
+      font-size: 1.8rem;
+      transition: color 0.3s;
+    }
+
+    header h1:hover {
+      color: var(--blue-hover);
+      cursor: pointer;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .main-nav a:hover {
+      color: var(--blue);
+      background: rgba(38, 81, 216, 0.1);
+    }
+
+    .main-nav a.active {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--blue);
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+
+    .main-nav a:hover::after {
+      width: 80%;
+    }
+
+   #hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--blue);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 4px;
+      transition: background 0.3s;
+      position: relative;
+      width: 40px;
+      height: 40px;
+      z-index: 1001;
+    }
+
+    #hamburger:hover {
+      background: rgba(38, 81, 216, 0.1);
+    }
+
+    /* Hamburger icon styles */
+    .hamburger-icon {
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger-icon span {
+      display: block;
+      position: absolute;
+      height: 2px;
+      width: 100%;
+      background: var(--blue);
+      border-radius: 2px;
+      opacity: 1;
+      left: 0;
+      transform: rotate(0deg);
+      transition: all 0.3s ease;
+    }
+
+    .hamburger-icon span:nth-child(1) {
+      top: 0;
+    }
+
+    .hamburger-icon span:nth-child(2) {
+      top: 8px;
+    }
+
+    .hamburger-icon span:nth-child(3) {
+      top: 16px;
+    }
+
+    /* Hamburger open state */
+    #hamburger.open .hamburger-icon span:nth-child(1) {
+      top: 8px;
+      transform: rotate(135deg);
+    }
+
+    #hamburger.open .hamburger-icon span:nth-child(2) {
+      opacity: 0;
+      left: -60px;
+    }
+
+    #hamburger.open .hamburger-icon span:nth-child(3) {
+      top: 8px;
+      transform: rotate(-135deg);
+    }
+
+    .about-page {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 2rem;
+    }
+
+    .about-page h1 {
+      color: var(--blue);
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .about-page .intro {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 2rem;
+      text-align: center;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .about-section {
+      background: #fff;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--yellow);
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .about-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .about-section h2 {
+      color: var(--blue);
+      margin-bottom: 0.75rem;
+      font-size: 1.8rem;
+    }
+
+    .about-section p {
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .about-section ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 1rem;
+    }
+
+    .about-section li {
+      background: var(--light-blue);
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 0.75rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s;
+    }
+
+    .about-section li:hover {
+      transform: translateX(5px);
+    }
+
+    .team-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .team-member {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .team-member:hover {
+      transform: translateY(-10px);
+    }
+
+    .member-img {
+      height: 250px;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+    }
+
+    .member-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .member-info h3 {
+      margin: 0 0 5px 0;
+      color: var(--blue);
+    }
+
+    .member-info p {
+      color: #666;
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* ===== Mobile Styles ===== */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+      
+      /* Updated for hamburger positioning */
+      .nav-container {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+
+      /* Moved hamburger to top-right */
+      .top-right-container {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        margin-bottom: 15px;
+      }
+
+      .main-nav {
+        position: fixed;
+        top: 60px;
+        right: -100%;
+        width: 250px;
+        height: calc(100vh - 60px);
+        background: var(--white);
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        transition: right 0.3s ease;
+        z-index: 999;
+      }
+
+      .main-nav.show {
+        right: 0;
+      }
+
+      .main-nav a {
+        padding: 15px 25px;
+        border-radius: 0;
+        border-left: 3px solid transparent;
+      }
+
+      .main-nav a:hover {
+        background: rgba(38, 81, 216, 0.1);
+        border-left: 3px solid var(--blue);
+      }
+
+      .main-nav a::after {
+        display: none;
+      }
+
+      #hamburger {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
+      
+      /* Show hamburger on mobile */
+      #hamburger {
+        display: block;
+      }
+      
+      .about-page {
+        padding: 1.5rem;
+      }
+      
+      .about-page h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Footer styles */
+    footer {
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.5rem;
+      transition: transform 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <h1>ElectroHub</h1>
+      </div>
+      <div class="nav-container">
+        <!-- Top right container for hamburger icon -->
+        <div class="top-right-container">
+          <button id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span class="hamburger-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+        
+        <nav class="main-nav" id="main-nav">
+          <a href="e-commerce.html">Home</a>
+          <a href="product.html">Products</a>
+          <a href="about.html" class="active">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="about-page">
+    <h1>About ElectroHub</h1>
+    <p class="intro">
+      We're a passionate team bringing top-tier electronics right to your doorstep across Nigeria. 
+      Founded on innovation and customer satisfaction, we're revolutionizing the way Nigeria shops for electronics.
+    </p>
+
+    <section class="about-section">
+      <h2>Our Mission</h2>
+      <p>
+        To empower customers with reliable, high-quality electronics at affordable prices, 
+        while ensuring excellent customer service and nationwide delivery. We believe in making 
+        cutting-edge technology accessible to everyone, regardless of location or budget.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Our Journey</h2>
+      <p>
+        Since 2021, ElectroHub has grown from a small online startup to one of Nigeria's
+        most trusted digital electronics suppliers — built on innovation, speed, and integrity.
+        What started with just 3 team members and a vision has now grown to serve over 50,000 
+        satisfied customers across all 36 states.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>✔ Fast, reliable nationwide delivery (1-3 business days)</li>
+        <li>✔ Affordable prices with flexible payment options</li>
+        <li>✔ Top-rated 24/7 customer support</li>
+        <li>✔ 100% original products with manufacturer warranty</li>
+        <li>✔ Easy returns and 30-day money-back guarantee</li>
+        <li>✔ Secure payment gateway with multiple options</li>
+      </ul>
+    </section>
+    
+    <section class="about-section">
+      <h2>Our Values</h2>
+      <p>
+        At ElectroHub, we operate based on core values that define everything we do:
+      </p>
+      <ul>
+        <li>🌟 <strong>Customer First:</strong> Your satisfaction is our ultimate goal</li>
+        <li>🌟 <strong>Innovation:</strong> Constantly improving our services and offerings</li>
+        <li>🌟 <strong>Integrity:</strong> Honest and transparent business practices</li>
+        <li>🌟 <strong>Excellence:</strong> Striving for perfection in all we do</li>
+        <li>🌟 <strong>Community:</strong> Supporting local initiatives and tech education</li>
+      </ul>
+    </section>
+    
+    <h2 style="text-align: center; color: var(--blue); margin-top: 40px;">Meet Our Leadership Team</h2>
+    
+    <div class="team-section">
+      <div class="team-member">
+        <div class="member-img"><i class="fas fa-user"></i></div>
+        <div class="member-info">
+          <h3>Mr Osita Obiukwu</h3>
+          <p>Founder & CEO</p>
+        </div>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-img"><i class="fas fa-user-tie"></i></div>
+        <div class="member-info">
+          <h3>Captain David</h3>
+          <p>Chief Technology Officer</p>
+        </div>
+      </div>
+      
+      <div class="team-member">
+        <div class="member-img"><i class="fas fa-user-graduate"></i></div>
+        <div class="member-info">
+          <h3>Eziokwu Obiukwu</h3>
+          <p>Operations Director</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="footer-content">
+      <h3>ElectroHub - Powering Nigeria's Digital Future</h3>
+      <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+      <p>Aba | Lagos | Abuja | Port Harcourt | Ibadan | Kano</p>
+      <p>contact@electrohub.ng | +234 916 569 5629</p>
+      <p class="copyright">© 2025 ElectroHub. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Mobile menu functionality
+    const hamburger = document.getElementById('hamburger');
+    const mainNav = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mainNav.classList.toggle('show');
+      hamburger.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', mainNav.classList.contains('show'));
+    });
+
+    // Close menu when clicking on a link (mobile)
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          mainNav.classList.remove('show');
+          hamburger.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Close menu when clicking outside (mobile)
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768 && 
+          !mainNav.contains(e.target) && 
+          e.target !== hamburger) {
+        mainNav.classList.remove('show');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Add animation to team members on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const teamMembers = document.querySelectorAll('.team-member');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      teamMembers.forEach(member => {
+        member.style.opacity = 0;
+        member.style.transform = 'translateY(30px)';
+        member.style.transition = 'opacity 0.5s, transform 0.5s';
+        observer.observe(member);
+      });
+    });
+  </script>
+</body>
+</html>
